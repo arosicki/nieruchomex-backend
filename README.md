@@ -88,7 +88,7 @@ The API will run at `http://localhost:4000` by default.
 - `npx prisma migrate dev` – Apply database migrations
 - `npx prisma studio` – Open Prisma Studio (database admin UI)
 
-## 🌐 Features
+## Features
 
 - CRUD operations for property listings
 - User authentication & role management
