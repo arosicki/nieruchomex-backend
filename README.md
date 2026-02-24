@@ -1,68 +1,118 @@
-# Projekt Grupowy Backend
+# Nieruchomex – Backend
 
-## Running the application
+**Live App:** https://nieruchomex.com/  
+**Frontend:** https://github.com/arosicki/nieruchomex-frontend
 
-### Prerequisites
-- Node.js 20 installed on your syste *Node.js 18 should work as well, but it is not recommended*
-- Running instance of postgreSQL on your system *If you have docker installed on your system you can follow optional step 1*
-- Internet connection
+Modern backend API built with **Node.js, TypeScript, and Express** to power the Nieruchomex real estate platform.  
+This repository contains all server-side logic, database models, and API endpoints for managing property listings, users, and related operations.
 
-### Set up database
+## Overview
 
-a) Using docker-compose
+Nieruchomex Backend is a RESTful API designed to:
 
-Enter your database config in `db/.env.db` file or use existing one.
+- Serve property listing data (sales & rentals)
+- Manage users, authentication, and roles
+- Handle image uploads for listings
+- Integrate with the frontend SPA seamlessly
+- Provide a scalable and maintainable architecture
 
-`cd db && docker-compose -f docker-compose.yml up`
+The backend is built for reliability, performance, and clean code practices.
 
-b) Using your own database
+## Tech Stack
 
-[Install postGIS on your system](https://postgis.net/documentation/getting_started/)
+- **Node.js**
+- **TypeScript**
+- **Express.js**
+- **Prisma ORM**
+- **PostgreSQL**
+- **JWT Authentication**
+- **ESLint + Prettier**
+- **Docker (optional for development)**
 
-Create database
+## Environment Variables
 
-`CREATE DATABASE dbname;`
+Create a `.env` file based on `example.env` and fill in your database credentials and other secrets:
 
-Open the database
+```env
+# Server
+PORT=4000
 
-`\c dbname`
+# Database
+DATABASE_URL=postgresql://user:password@localhost:5432/nieruchomex
 
-Create postGIS extension on your database
+# JWT Secret for authentication
+JWT_SECRET=your_jwt_secret
 
-`CREATE EXTENSION "postgis";`
+# Optional: Cloud storage for images
+CLOUDINARY_URL=your_cloudinary_url
+```
 
-### Configure the app
-Copy `example.env` file into `.env` and enter application configuration
+> Make sure to adjust database credentials and JWT secret according to your environment.
 
-`cp example.env .env`
+## Getting Started
 
-You have to update database url, other settings can be kept as default.
+1. Clone the repository:
 
-If you're using docker-compose database all required url components are availible in `db/.env.db`
+```bash
+git clone https://github.com/arosicki/nieruchomex-backend.git
+cd nieruchomex-backend
+```
 
-### Install dependencies
-`npm install`
+2. Install dependencies:
 
-### Perform database migration
+```bash
+npm install
+```
 
-*This initializes all database tables and creates `admin:zaq1@WSX` user with admin privilages*
+3. Run database migrations:
 
-`npm run prisma:migrate`
+```bash
+npx prisma migrate dev
+```
 
-### Run the app
+4. Start the development server:
 
-a) Run in dev mode with hot reload
+```bash
+npm run dev
+```
 
-`npm run dev`
+The API will run at `http://localhost:4000` by default.
 
-b) Run production build
+## Scripts
 
-`npm run build:run`
+- `npm run dev` – Start dev server with hot-reloading
+- `npm run build` – Compile TypeScript for production
+- `npm run start` – Run production build
+- `npm run lint` – Lint code
+- `npm run format` – Format code with Prettier
+- `npx prisma migrate dev` – Apply database migrations
+- `npx prisma studio` – Open Prisma Studio (database admin UI)
 
-App is accessible on `http://localhost:3000/`
+## 🌐 Features
 
-### Done ✨
+- CRUD operations for property listings
+- User authentication & role management
+- Image uploads and management
+- Type-safe database operations via Prisma
+- Secure API endpoints with JWT authentication
+- Detailed error handling and validation
 
-## Preview database records
+## Project Structure
 
-`npm run prisma:studio`
+```
+nieruchomex-backend/
+├─ src/
+│  ├─ controllers/      # Route controllers
+│  ├─ routes/           # API routes
+│  ├─ middlewares/      # Express middlewares
+│  ├─ models/           # Prisma models
+│  ├─ utils/            # Helper functions
+│  └─ server.ts         # App entry point
+├─ prisma/
+│  ├─ schema.prisma     # Database schema
+│  └─ migrations/       # Database migrations
+├─ example.env           # Example environment variables
+├─ package.json
+├─ tsconfig.json
+└─ Dockerfile (optional)
+```
